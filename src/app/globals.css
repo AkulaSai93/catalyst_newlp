@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* uGSOT Catalyst brand tokens (taken from sot.upgrad.com/catalyst) */
+@theme {
+  --color-brand: #e6161f;
+  --color-brand-dark: #c4121a;
+  --color-brand-soft: #fde8e9;
+  --color-ink: #0a0a0b;
+  --color-ink-800: #141416;
+  --color-ink-700: #1e1e22;
+  --color-ink-600: #2a2a30;
+  --color-paper: #f3f4f6;
+  --color-lime: #d7ff5f;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Endless horizontal scroll: the track holds the list twice and slides by half */
+  --animate-marquee: marquee 70s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
 }
 
+/*
+ * Fonts. `inline` makes utilities reference the next/font variables directly,
+ * so they resolve on <body> (where next/font defines them) rather than on
+ * :root, where they don't exist and the browser would fall back to system fonts.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-accent-face), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Lenis handles smooth scrolling (see SmoothScroll.tsx). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+/*
+ * Pre-hide hero intro elements so GSAP can reveal them without a flash.
+ * Only when JS is running and motion is allowed; a fallback reveals them
+ * after 4s in case the animation script never runs.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-anim="title-line"],
+  .js [data-anim="pill"],
+  .js [data-anim="fade-up"],
+  .js [data-anim="portrait"] {
+    opacity: 0;
+    animation: anim-fallback 0.01s 4s forwards;
+  }
+}
+@keyframes anim-fallback {
+  to {
+    opacity: 1;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
