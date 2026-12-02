@@ -54,41 +54,25 @@ function Intro({ mc }: { mc: Masterclass }) {
         </ul>
       )}
 
-      {/* CTA row: button + registration deadline */}
-      <div
-        id="register"
-        data-anim="fade-up"
-        className="mt-9 flex w-full scroll-mt-24 flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
-      >
+      {/* CTA: button, then the registration deadline */}
+      <div id="register" data-anim="fade-up" className="mt-9 flex w-full scroll-mt-24 flex-col items-center sm:w-auto">
         <CtaButton
           id="hero-cta"
           href="#register"
-          variant="light"
+          variant="dark"
           size="lg"
-          shine
           fullWidth
-          className="sm:w-auto sm:min-w-[240px]"
+          className="sm:w-auto sm:min-w-[260px]"
           data-track="cta_click_hero"
         >
           Register now
         </CtaButton>
-        <span className="inline-flex h-14 items-center gap-3 bg-white/15 px-4 text-left text-white ring-1 ring-inset ring-white/25 backdrop-blur-md">
-          <ClockIcon />
-          <span className="leading-tight">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">
-              Registrations close
-            </span>
-            <span className="block text-sm font-semibold">
-              {formatDateIST(mc.registrationCloseAt)}, {formatTimeIST(mc.registrationCloseAt)} IST
-            </span>
-          </span>
-        </span>
-      </div>
 
-      <p data-anim="fade-up" className="mt-4 text-[13px] text-white/80">
-        This free masterclass is hosted on <span className="font-semibold text-white">uGSOT Catalyst</span>. Sign up
-        to access the session.
-      </p>
+        <p className="mt-4 text-[13px] font-medium text-white/85">
+          Registrations close {formatDateIST(mc.registrationCloseAt)}, {formatTimeIST(mc.registrationCloseAt)} IST
+        </p>
+
+      </div>
     </div>
   );
 }
@@ -138,7 +122,7 @@ function BigTitle({ mc }: { mc: Masterclass }) {
       )}
 
       <span className="mt-4 sm:mt-6">
-        <span data-anim="pill" className="inline-block rounded-[18px] bg-white px-5 pb-2 pt-1 font-display text-[clamp(1.85rem,9vw,2.75rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-brand sm:rounded-3xl sm:px-8 sm:pb-3 sm:text-6xl lg:text-[72px]">
+        <span data-anim="pill" className="inline-block rounded-lg bg-white px-5 pb-2 pt-1 font-display text-[clamp(1.85rem,9vw,2.75rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-brand sm:px-8 sm:pb-3 sm:text-6xl lg:text-[72px]">
           Masterclass
         </span>
       </span>

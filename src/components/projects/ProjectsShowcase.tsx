@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { RevealMotion } from "@/components/motion/RevealMotion";
 import { CtaButton } from "@/components/ui/CtaButton";
-import { catalystInfo } from "@/data/catalyst";
 import { projectsInfo, type Project } from "@/data/projects";
 
 /**
@@ -58,7 +57,6 @@ export function ProjectsShowcase() {
           <CtaButton href="#register" variant="dark" size="lg" data-track="cta_click_projects">
             Register now
           </CtaButton>
-          <p className="mt-4 max-w-md text-sm text-ink/55">{catalystInfo.ctaNote}</p>
         </div>
       </RevealMotion>
     </section>

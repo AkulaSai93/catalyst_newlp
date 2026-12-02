@@ -65,10 +65,6 @@ export const catalystFaqs: Faq[] = [
   },
 ];
 
-export const faqCard = {
-  title: "Save your free seat",
-  body: "Sign up for uGSOT Catalyst in under a minute and join the live masterclass for free.",
-};
 
 export const footerInfo = {
   heading: ["Now choose how", "far you want to go."],

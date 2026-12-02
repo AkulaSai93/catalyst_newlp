@@ -51,7 +51,6 @@ export function AboutCatalyst() {
           <CtaButton href="#register" variant="dark" size="lg" data-track="cta_click_catalyst">
             Register now
           </CtaButton>
-          <p className="mt-4 max-w-md text-sm leading-5 text-ink/55">{c.ctaNote}</p>
         </div>
       </RevealMotion>
     </section>

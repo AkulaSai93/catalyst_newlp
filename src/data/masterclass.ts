@@ -87,7 +87,6 @@ export const activeMasterclass: Masterclass = {
   slug: "how-whatsapp-was-built",
   title: "How WhatsApp Was Built",
   titleLines: ["How WhatsApp", "Was Built"],
-  titleEmoji: "👋",
   shortDescription:
     "Over 2 billion people use WhatsApp, built by a famously small engineering team. Learn the architecture, trade-offs and scaling decisions behind it.",
   highlights: ["Real-time messaging architecture", "Scaling to billions of users", "Engineering trade-offs"],
