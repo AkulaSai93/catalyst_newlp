@@ -1,15 +1,15 @@
-import Image from "next/image";
 import { RevealMotion } from "@/components/motion/RevealMotion";
 import { CtaButton } from "@/components/ui/CtaButton";
-import { projectsInfo, type Project } from "@/data/projects";
+import { ProjectCarousel } from "@/components/projects/ProjectCarousel";
+import { projectsInfo } from "@/data/projects";
 
 /**
  * "Projects & Achievements". Cards follow the Catalyst engagement dashboard:
  *
  *   Projects & Achievements           (centered, like "What is uGSOT Catalyst?")
  *   What you'll build along the way: 100+ projects …
- *   [card][card][card][card] → scrolls endlessly within the content width,
- *                              pauses on hover
+ *   [card][card][card][card]   (swipe or use the arrows below)
+ *            ‹  ›
  *
  * Closes the page with the final Register now CTA.
  */
@@ -40,16 +40,9 @@ export function ProjectsShowcase() {
           </p>
         </div>
 
-        {/* Endless card row, kept within the page's content width */}
-        <div
-          data-reveal
-          className="group/marquee relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_40px,#000_calc(100%-40px),transparent)] motion-reduce:overflow-x-auto lg:mt-12"
-        >
-          <ul className="flex w-max animate-marquee gap-[18px] py-3 group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none">
-            {[...p.projects, ...p.projects].map((project, i) => (
-              <ProjectCard key={`${project.title}-${i}`} project={project} hidden={i >= p.projects.length} />
-            ))}
-          </ul>
+        {/* Card row with prev / next arrows */}
+        <div data-reveal className="mt-10 lg:mt-12">
+          <ProjectCarousel projects={p.projects} />
         </div>
 
         {/* Final CTA for the page */}
@@ -60,32 +53,5 @@ export function ProjectsShowcase() {
         </div>
       </RevealMotion>
     </section>
-  );
-}
-
-/** One project card. The duplicate set (for the loop) is hidden from screen readers. */
-function ProjectCard({ project, hidden }: { project: Project; hidden: boolean }) {
-  return (
-    <li
-      aria-hidden={hidden || undefined}
-      className="group flex w-[270px] shrink-0 flex-col gap-4 rounded-lg bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgb(15_15_30/0.10)] sm:w-[314px]"
-    >
-      <div className="relative h-[150px] overflow-hidden rounded-md bg-white sm:h-[179px]">
-        <Image
-          src={project.image}
-          alt={hidden ? "" : project.title}
-          fill
-          sizes="314px"
-          unoptimized
-          // Load up front: cards slide into view, so lazy loading would show blanks
-          loading="eager"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div>
-        <h4 className="line-clamp-2 text-[13px] font-medium leading-snug tracking-[-0.31px] text-ink">{project.title}</h4>
-        <p className="mt-2 line-clamp-3 text-[11.5px] leading-snug text-ink/70">{project.description}</p>
-      </div>
-    </li>
   );
 }

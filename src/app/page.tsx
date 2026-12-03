@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/faq/FaqSection";
 import { Footer } from "@/components/footer/Footer";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectsShowcase } from "@/components/projects/ProjectsShowcase";
+import { SpeakerSection } from "@/components/speaker/SpeakerSection";
 import { activeMasterclass } from "@/data/masterclass";
 
 export default function MasterclassPage() {
@@ -13,6 +14,7 @@ export default function MasterclassPage() {
       <Navbar />
       <main>
         <Hero masterclass={activeMasterclass} />
+        <SpeakerSection masterclass={activeMasterclass} />
         <MasterclassDetails masterclass={activeMasterclass} />
         <AboutCatalyst />
         <ProjectsShowcase />

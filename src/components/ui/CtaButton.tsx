@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 /**
- * CTA in the uGSOT Catalyst site style: square corners, label on the left,
+ * CTA in the uGSOT Catalyst site style: 4px corners, label on the left,
  * a square arrow tile (↗) on the right that nudges up-right on hover.
  */
 
@@ -55,7 +55,7 @@ export function CtaButton({
   return (
     <Link
       {...rest}
-      className={`group relative inline-flex items-center justify-between overflow-hidden font-semibold tracking-tight transition-colors duration-300 ease-cinematic focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${v.button} ${s.button} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={`group relative inline-flex items-center justify-between overflow-hidden rounded-[4px] font-semibold tracking-tight transition-colors duration-300 ease-cinematic focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${v.button} ${s.button} ${fullWidth ? "w-full" : ""} ${className}`}
     >
       {shine && (
         <span
@@ -65,7 +65,7 @@ export function CtaButton({
         />
       )}
       <span className="relative">{children}</span>
-      <span className={`relative grid shrink-0 place-items-center ${v.tile} ${s.tile}`}>
+      <span className={`relative grid shrink-0 place-items-center rounded-[2px] ${v.tile} ${s.tile}`}>
         <ArrowUpRight
           className={`${s.icon} transition-transform duration-300 ease-cinematic group-hover:-translate-y-0.5 group-hover:translate-x-0.5`}
         />
