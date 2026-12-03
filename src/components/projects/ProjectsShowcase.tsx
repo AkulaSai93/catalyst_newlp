@@ -42,15 +42,16 @@ export function ProjectsShowcase() {
 
         {/* Card row with prev / next arrows */}
         <div data-reveal className="mt-10 lg:mt-12">
-          <ProjectCarousel projects={p.projects} />
+          <ProjectCarousel
+            projects={p.projects}
+            action={
+              <CtaButton href="#register" variant="dark" size="lg" data-track="cta_click_projects">
+                Register now
+              </CtaButton>
+            }
+          />
         </div>
 
-        {/* Final CTA for the page */}
-        <div data-reveal className="mt-10 flex flex-col items-center text-center lg:mt-12">
-          <CtaButton href="#register" variant="dark" size="lg" data-track="cta_click_projects">
-            Register now
-          </CtaButton>
-        </div>
       </RevealMotion>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { Project } from "@/data/projects";
 
 const GAP = 18;
@@ -16,7 +16,7 @@ const SPEED = 40;
  * scrolling can't interfere. Reduced-motion users get a still row they can
  * still move with the arrows or by dragging.
  */
-export function ProjectCarousel({ projects }: { projects: Project[] }) {
+export function ProjectCarousel({ projects, action }: { projects: Project[]; action?: ReactNode }) {
   const row = useRef<HTMLUListElement>(null);
   const offset = useRef(0); // px moved to the left
   const nudge = useRef<{ from: number; to: number; start: number } | null>(null);
@@ -116,10 +116,14 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
         </ul>
       </div>
 
-      {/* Arrows below the cards */}
-      <div className="mt-6 flex justify-center gap-2">
-        <Arrow dir={-1} onClick={() => move(-1)} />
-        <Arrow dir={1} onClick={() => move(1)} />
+      {/* Below the cards: arrows ─── line ─── action (e.g. the CTA) */}
+      <div className="mt-8 flex items-center justify-between gap-4 sm:gap-6 lg:mt-10">
+        <div className="flex shrink-0 gap-2">
+          <Arrow dir={-1} onClick={() => move(-1)} />
+          <Arrow dir={1} onClick={() => move(1)} />
+        </div>
+        <span aria-hidden className="hidden h-px flex-1 bg-ink/15 sm:block" />
+        {action && <div className="shrink-0">{action}</div>}
       </div>
     </div>
   );
