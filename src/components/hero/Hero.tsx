@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 import { RegistrationForm } from "@/components/hero/RegistrationForm";
 import { HeroMotion } from "@/components/motion/HeroMotion";
 import type { Masterclass } from "@/data/masterclass";
-import { formatDateIST, formatTimeIST, formatTimeRangeIST } from "@/lib/datetime";
+import { formatDateIST, formatTimeRangeIST } from "@/lib/datetime";
 
 /**
  * Fold 1: the first screen covers everything about the masterclass.
  *
- * Desktop: [ Organised as part of uGSOT Catalyst    [ registration form ]
- *             title + MASTERCLASS, description,
+ * Desktop: [ "Masterclass" tag                      [ registration form ]
+ *             title, description,
  *             date / time / format ]
  * Mobile:  title → session facts (one row) → form.
  *
@@ -16,8 +16,6 @@ import { formatDateIST, formatTimeIST, formatTimeRangeIST } from "@/lib/datetime
  * can sit either side of the form.
  */
 export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
-  const closesLabel = `Registrations close ${formatDateIST(mc.registrationCloseAt)}, ${formatTimeIST(mc.registrationCloseAt)} IST`;
-
   return (
     <section aria-labelledby="masterclass-title" className="bg-paper">
       <div className="relative isolate overflow-hidden rounded-b-[clamp(1.75rem,5vw,4rem)] bg-[#0a0a0b]">
@@ -25,7 +23,7 @@ export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
           <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1fr_minmax(0,440px)] lg:min-h-[min(calc(100svh-3.5rem),760px)] lg:content-center lg:items-center lg:gap-20 lg:px-8 lg:py-14">
             {/* Right: registration */}
             <div id="register" data-anim="fade-up" className="order-3 w-full scroll-mt-24 lg:order-2">
-              <RegistrationForm slug={mc.slug} closesLabel={closesLabel} />
+              <RegistrationForm slug={mc.slug} closesAt={mc.registrationCloseAt} />
             </div>
 
             {/* Left: masterclass details */}
@@ -50,7 +48,7 @@ function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) 
         className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 text-[13px] text-white/85 ring-1 ring-inset ring-white/20"
       >
         <span className="size-1.5 rounded-full bg-[#ffc2c5]" aria-hidden />
-        Organised as part of <span className="font-semibold text-white">uGSOT Catalyst</span>
+        <span className="font-semibold text-white">Masterclass</span>
       </p>
 
       <BigTitle mc={mc} />
@@ -62,7 +60,7 @@ function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) 
   );
 }
 
-/** Title lines rise out of a mask, then the MASTERCLASS pill pops (HeroMotion). */
+/** Title lines rise out of a mask (HeroMotion). */
 function BigTitle({ mc }: { mc: Masterclass }) {
   const [line1, line2] = mc.titleLines ?? [mc.title, ""];
   const lineClass =
@@ -84,14 +82,6 @@ function BigTitle({ mc }: { mc: Masterclass }) {
           </span>
         </span>
       )}
-      <span className="mt-4">
-        <span
-          data-anim="pill"
-          className="inline-block rounded-lg bg-white px-4 pb-1.5 pt-0.5 font-display text-[clamp(2.1rem,9vw,2.75rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-brand sm:px-5 sm:text-5xl lg:text-[56px]"
-        >
-          Masterclass
-        </span>
-      </span>
     </h1>
   );
 }

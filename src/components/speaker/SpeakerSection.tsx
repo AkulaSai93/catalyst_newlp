@@ -54,9 +54,9 @@ export function SpeakerSection({
             <div className="px-2 text-center sm:px-10 lg:py-14 lg:pl-4 lg:pr-14 lg:text-left">
               <p
                 data-reveal
-                className="font-accent text-lg font-light text-brand sm:text-xl"
+                className="font-accent text-[26px] font-light leading-tight text-brand sm:text-[32px]"
               >
-                Meet your speaker
+                Meet your Instructor
               </p>
               <h2
                 id="speaker-name"
@@ -81,13 +81,27 @@ export function SpeakerSection({
                 )}
               </p>
 
+              {speaker.linkedin && (
+                <a
+                  data-reveal
+                  href={speaker.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${speaker.name} on LinkedIn`}
+                  className="mt-5 inline-flex items-center gap-2.5 rounded-[4px] bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-ink ring-1 ring-ink/10 transition-colors duration-200 hover:ring-[#0A66C2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]"
+                >
+                  <LinkedInLogo />
+                  View LinkedIn profile
+                </a>
+              )}
+
               {logos.length > 0 && (
                 <div
                   data-reveal
                   className="mt-7 border-t border-dashed border-ink/15 pt-7"
                 >
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/45">
-                    Speaker&apos;s experience
+                    Professional Experience
                   </p>
                   <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 sm:gap-x-10 lg:justify-start">
                     {logos.map((logo) => (
@@ -107,5 +121,17 @@ export function SpeakerSection({
         </RevealMotion>
       </div>
     </section>
+  );
+}
+
+function LinkedInLogo() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-7 shrink-0 rounded-[3px]">
+      <rect width="24" height="24" rx="3" fill="#0A66C2" />
+      <path
+        fill="#fff"
+        d="M7.1 9.6H4.9v9.1h2.2V9.6Zm-1.1-3.7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm13.1 7.4c0-2.4-1.3-3.9-3.4-3.9-1.2 0-2 .6-2.4 1.3V9.6H11v9.1h2.2v-4.8c0-1.3.6-2.1 1.7-2.1 1 0 1.5.7 1.5 2.1v4.8h2.2v-5.4Z"
+      />
+    </svg>
   );
 }

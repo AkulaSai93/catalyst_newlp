@@ -27,6 +27,8 @@ export type Speaker = {
   companyLogos?: CompanyLogo[];
   /** One-line credentials shown under the name in Fold 2, e.g. "SWE @Microsoft | Ex Flipkart & Visa". */
   headline?: string;
+  /** Full LinkedIn profile URL. The LinkedIn button only shows when this is set. */
+  linkedin?: string;
   /** Short biography for the speaker profile card (Fold 2). One string per paragraph. */
   bio?: string[];
 };
@@ -104,6 +106,8 @@ export const activeMasterclass: Masterclass = {
     organisation: "Microsoft",
     photo: `${ASSETS}/mentors/shruti-grover.jpg`,
     headline: "SWE @Microsoft | Ex Flipkart & Visa",
+    // TODO: replace with the instructor's real profile URL, e.g. https://www.linkedin.com/in/<handle>
+    linkedin: "https://www.linkedin.com/",
     companyLogos: [
       // High-resolution logos (Wikimedia Commons) so they stay sharp on retina screens.
       { name: "Microsoft", src: "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" },

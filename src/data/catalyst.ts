@@ -42,6 +42,8 @@ export const catalystInfo = {
     highlight: "2-year technology accelerator",
     after:
       " built to run alongside your college journey, giving you the skills, platforms, projects, mentorship and opportunities to become a stronger software engineer.",
+    /** Closing line, shown on its own line under the intro. */
+    note: "This masterclass is being organised as part of uGSOT Catalyst.",
   },
   benefits: [
     {

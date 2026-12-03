@@ -20,6 +20,7 @@ import {
   verifyOtp,
   type AccountStatus,
 } from "@/lib/registration";
+import { TimerTab } from "@/components/hero/Countdown";
 
 type Step = "mobile" | "otp" | "name" | "done";
 
@@ -33,7 +34,14 @@ const STEP_INDEX: Record<Step, number> = { mobile: 0, otp: 1, name: 2, done: 3 }
  *   mobile number → OTP → name (new users only) → done
  * Existing users get the PRD's "already registered" / "almost there" copy.
  */
-export function RegistrationForm({ slug, closesLabel }: { slug: string; closesLabel: string }) {
+export function RegistrationForm({
+  slug,
+  closesAt,
+}: {
+  slug: string;
+  /** ISO time registrations close; shown as a countdown tab on the button. */
+  closesAt: string;
+}) {
   const [step, setStep] = useState<Step>("mobile");
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
@@ -159,9 +167,13 @@ export function RegistrationForm({ slug, closesLabel }: { slug: string; closesLa
               />
             </Field>
             <ErrorText message={error} />
-            <SubmitButton busy={busy} busyLabel="Sending OTP…">
-              Get OTP
-            </SubmitButton>
+            {/* Black countdown tab sitting on top of the red button */}
+            <div className="mt-1 [--cta:var(--color-ink)]">
+              <TimerTab until={closesAt} />
+              <SubmitButton busy={busy} busyLabel="Sending OTP…">
+                Register Now
+              </SubmitButton>
+            </div>
             <Terms />
           </form>
         </>
@@ -252,11 +264,6 @@ export function RegistrationForm({ slug, closesLabel }: { slug: string; closesLa
 
       {step === "done" && <Done status={status} />}
 
-      {step !== "done" && (
-        <p className="mt-5 border-t border-ink/[0.07] pt-4 text-center font-display text-[12px] text-ink/50">
-          Free · {closesLabel}
-        </p>
-      )}
     </div>
   );
 }
@@ -462,12 +469,12 @@ function Spinner() {
 
 function Terms() {
   const link =
-    "text-ink/70 underline decoration-ink/25 underline-offset-2 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+    "font-medium text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-[#c9121a] hover:decoration-[#c9121a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
   return (
     <p className="text-center font-display text-[12px] leading-[1.5] text-ink/50">
       By continuing, you agree to our{" "}
       <a href="https://sot.upgrad.com/terms-and-conditions" target="_blank" rel="noopener noreferrer" className={link}>
-        Terms
+        Terms &amp; Conditions
       </a>{" "}
       and{" "}
       <a href="https://sot.upgrad.com/privacy-policy" target="_blank" rel="noopener noreferrer" className={link}>

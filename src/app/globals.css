@@ -74,3 +74,18 @@ body {
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Hide the browser's blue/yellow autofill highlight on form fields so they
+   keep the form's own background. The long transition stops the browser from
+   ever painting its autofill colour. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+input:autofill {
+  background-color: transparent;
+}

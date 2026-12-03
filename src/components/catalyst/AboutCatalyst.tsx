@@ -36,6 +36,7 @@ export function AboutCatalyst() {
             {c.intro.before}
             <span className="font-semibold text-brand">{c.intro.highlight}</span>
             {c.intro.after}
+            <span className="mt-3 block font-medium text-ink">{c.intro.note}</span>
           </p>
         </div>
 
