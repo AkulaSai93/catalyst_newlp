@@ -47,12 +47,6 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             "-=0.65",
           )
           .fromTo(
-            q('[data-anim="squiggle"] path'),
-            { strokeDasharray: 1, strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" },
-            "-=0.7",
-          )
-          .fromTo(
             q('[data-anim="fade-up"]'),
             { y: 28, opacity: 0, filter: "blur(6px)" },
             { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.9, stagger: 0.09 },

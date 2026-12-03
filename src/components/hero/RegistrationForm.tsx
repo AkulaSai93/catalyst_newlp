@@ -20,7 +20,7 @@ import {
   verifyOtp,
   type AccountStatus,
 } from "@/lib/registration";
-import { TimerTab } from "@/components/hero/Countdown";
+import { RegistrationTimer } from "@/components/hero/Countdown";
 
 type Step = "mobile" | "otp" | "name" | "done";
 
@@ -167,12 +167,12 @@ export function RegistrationForm({
               />
             </Field>
             <ErrorText message={error} />
-            {/* Black countdown tab sitting on top of the red button */}
-            <div className="mt-1 [--cta:var(--color-ink)]">
-              <TimerTab until={closesAt} />
+            {/* CTA first; the countdown sits below it as a separate note. */}
+            <div className="mt-1">
               <SubmitButton busy={busy} busyLabel="Sending OTP…">
                 Register Now
               </SubmitButton>
+              <RegistrationTimer until={closesAt} />
             </div>
             <Terms />
           </form>

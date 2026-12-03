@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { RegistrationForm } from "@/components/hero/RegistrationForm";
 import { HeroMotion } from "@/components/motion/HeroMotion";
@@ -15,12 +16,56 @@ import { formatDateIST, formatTimeRangeIST } from "@/lib/datetime";
  * The details column uses `display: contents` on mobile so its two parts
  * can sit either side of the form.
  */
+/**
+ * Permanent hero copy. This is NOT editable in the CMS: whichever masterclass
+ * the admin publishes, this line always appears under the (CMS-driven) title
+ * and description.
+ */
+export const PERMANENT_HERO_NOTE =
+  "This masterclass is part of the uGSOT Catalyst programme. Sign up for Catalyst to register and access the session for free.";
+
 export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
   return (
     <section aria-labelledby="masterclass-title" className="bg-paper">
-      <div className="relative isolate overflow-hidden rounded-b-[clamp(1.75rem,5vw,4rem)] bg-[#0a0a0b]">
+      <div className="relative isolate overflow-hidden bg-[#0a0a0b]">
+        {/* Desktop: full-bleed background artwork behind the copy and form. */}
+        <Image
+          src="/hero/hero-bg.jpg"
+          alt=""
+          aria-hidden
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="pointer-events-none hidden select-none object-cover object-center lg:block"
+        />
+        {/* Desktop readability scrims, neutral black only — no colour cast.
+            A flat dim over the frame, plus a gradient over the left column
+            where the headline sits. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[#0a0a0b]/30 lg:block" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(10,10,11,0.95)_0%,rgba(10,10,11,0.92)_32%,rgba(10,10,11,0.55)_48%,rgba(10,10,11,0)_62%)] lg:block"
+        />
+
+        {/* Mobile: the artwork is its own full-width band at the top, with a
+            clean bottom edge; the copy and then the form follow below it on
+            solid black. */}
+        <div className="relative aspect-[3/2] w-full lg:hidden">
+          <Image
+            src="/hero/hero-bg.jpg"
+            alt=""
+            aria-hidden
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="pointer-events-none select-none object-cover object-center"
+          />
+        </div>
+
         <HeroMotion>
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1fr_minmax(0,440px)] lg:min-h-[min(calc(100svh-3.5rem),760px)] lg:content-center lg:items-center lg:gap-20 lg:px-8 lg:py-14">
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:grid-cols-[1fr_minmax(0,440px)] lg:min-h-[calc(100svh-3.5rem)] lg:content-center lg:items-center lg:gap-20 lg:px-8 lg:py-14">
             {/* Right: registration */}
             <div id="register" data-anim="fade-up" className="order-3 w-full scroll-mt-24 lg:order-2">
               <RegistrationForm slug={mc.slug} closesAt={mc.registrationCloseAt} />
@@ -43,67 +88,55 @@ export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
 function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) {
   return (
     <div className={className}>
+      {/* Loud, high-contrast category badge — the first thing you see. */}
       <p
-        data-anim="fade-up"
-        className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 text-[13px] text-white/85 ring-1 ring-inset ring-white/20"
+        data-anim="pill"
+        className="inline-flex items-center gap-2.5 rounded-[6px] bg-brand px-5 py-2.5 shadow-[0_12px_32px_-8px_rgb(230_22_31/0.65)] ring-1 ring-inset ring-white/25 sm:px-6 sm:py-3"
       >
-        <span className="size-1.5 rounded-full bg-[#ffc2c5]" aria-hidden />
-        <span className="font-semibold text-white">Masterclass</span>
+        <span className="relative flex size-2.5" aria-hidden>
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/70" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-white" />
+        </span>
+        <span className="font-display text-[14px] font-bold uppercase leading-none tracking-[0.18em] text-white sm:text-[16px]">
+          Masterclass
+        </span>
       </p>
 
       <BigTitle mc={mc} />
 
+      {/* CMS-driven description for the active masterclass. */}
       <p data-anim="fade-up" className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-base lg:mx-0">
         {mc.shortDescription}
+      </p>
+
+      {/* Permanent copy: always shown, whatever the CMS masterclass is. */}
+      <p
+        data-anim="fade-up"
+        className="mx-auto mt-4 max-w-xl text-center text-[13.5px] font-semibold italic leading-relaxed text-brand sm:text-sm lg:mx-0 lg:border-l-2 lg:border-brand lg:pl-3 lg:text-left"
+      >
+        {PERMANENT_HERO_NOTE}
       </p>
     </div>
   );
 }
 
-/** Title lines rise out of a mask (HeroMotion). */
+/** Single-line title, rising out of a mask (HeroMotion). */
 function BigTitle({ mc }: { mc: Masterclass }) {
-  const [line1, line2] = mc.titleLines ?? [mc.title, ""];
-  const lineClass =
-    "block font-display font-semibold leading-[1.02] tracking-[-0.04em] text-white text-[clamp(2.1rem,9vw,2.75rem)] sm:text-5xl lg:text-[56px]";
-  const mask = "block overflow-hidden py-[0.1em] -my-[0.1em]";
-
+  // CMS gives the title; it always renders on one line.
   return (
-    <h1 id="masterclass-title" className="mt-5 flex flex-col items-center lg:items-start">
-      <span className={mask}>
-        <span data-anim="title-line" className={lineClass}>
-          {line1}
+    <h1
+      id="masterclass-title"
+      className="mt-5 flex flex-col items-center lg:items-start"
+    >
+      <span className="block overflow-hidden py-[0.1em] -my-[0.1em]">
+        <span
+          data-anim="title-line"
+          className="block whitespace-nowrap font-display font-semibold leading-[1.05] tracking-[-0.04em] text-white text-[clamp(1.45rem,6.4vw,2.4rem)] lg:text-[clamp(2.1rem,3.7vw,3.25rem)]"
+        >
+          {mc.title}
         </span>
       </span>
-      {line2 && (
-        <span className={`mt-1 ${mask}`}>
-          <span data-anim="title-line" className={lineClass}>
-            {line2}
-            <Squiggle />
-          </span>
-        </span>
-      )}
     </h1>
-  );
-}
-
-function Squiggle() {
-  return (
-    <svg
-      viewBox="0 0 48 32"
-      fill="none"
-      aria-hidden
-      data-anim="squiggle"
-      className="ml-2 inline-block h-[0.55em] w-auto -translate-y-[0.1em] align-middle text-[#ffc2c5] sm:ml-3"
-    >
-      <path
-        d="M3 22c6-1 10-6 9-11-1-4-6-4-7 0-1 6 6 11 13 11 9 0 14-7 13-13-1-4-6-5-7-1-2 7 6 14 21 13"
-        pathLength={1}
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
 
