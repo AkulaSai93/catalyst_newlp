@@ -6,66 +6,47 @@ import type { Masterclass } from "@/data/masterclass";
 import { formatDateIST, formatTimeRangeIST } from "@/lib/datetime";
 
 /**
- * Fold 1: the first screen covers everything about the masterclass.
+ * Fold 1: everything about the masterclass on the first screen.
  *
- * Desktop: [ "Masterclass" tag                      [ registration form ]
- *             title, description,
- *             date / time / format ]
- * Mobile:  title → session facts (one row) → form.
+ * Desktop: full-bleed artwork behind a two-column grid —
+ *          [ badge, title, description, note, session facts ]  [ form ]
+ * Mobile:  artwork band → badge, title, description, note → facts → form.
+ *          Spacing and type are tuned so the top of the form shows on the
+ *          first screen.
  *
  * The details column uses `display: contents` on mobile so its two parts
  * can sit either side of the form.
  */
+
 /**
- * Permanent hero copy. This is NOT editable in the CMS: whichever masterclass
- * the admin publishes, this line always appears under the (CMS-driven) title
- * and description.
+ * Fixed copy shown under every masterclass, whatever the CMS publishes.
+ * Deliberately not part of the CMS model in `@/data/masterclass`.
  */
-export const PERMANENT_HERO_NOTE =
+const PERMANENT_HERO_NOTE =
   "This masterclass is part of the uGSOT Catalyst programme. Sign up for Catalyst to register and access the session for free.";
+
+const HERO_ART = "/hero/hero-bg.jpg";
 
 export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
   return (
     <section aria-labelledby="masterclass-title" className="bg-paper">
-      <div className="relative isolate overflow-hidden bg-[#0a0a0b]">
-        {/* Desktop: full-bleed background artwork behind the copy and form. */}
-        <Image
-          src="/hero/hero-bg.jpg"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className="pointer-events-none hidden select-none object-cover object-center lg:block"
-        />
-        {/* Desktop readability scrims, neutral black only — no colour cast.
-            A flat dim over the frame, plus a gradient over the left column
-            where the headline sits. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[#0a0a0b]/30 lg:block" />
+      <div className="relative isolate overflow-hidden bg-ink">
+        {/* Desktop: artwork fills the hero, under two neutral scrims — a flat
+            dim, and a gradient over the left column where the headline sits. */}
+        <HeroArt className="hidden lg:block" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-ink/30 lg:block" />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(10,10,11,0.95)_0%,rgba(10,10,11,0.92)_32%,rgba(10,10,11,0.55)_48%,rgba(10,10,11,0)_62%)] lg:block"
         />
 
-        {/* Mobile: the artwork is its own full-width band at the top, with a
-            clean bottom edge; the copy and then the form follow below it on
-            solid black. */}
-        <div className="relative aspect-[3/2] w-full lg:hidden">
-          <Image
-            src="/hero/hero-bg.jpg"
-            alt=""
-            aria-hidden
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            className="pointer-events-none select-none object-cover object-center"
-          />
+        {/* Mobile: artwork is its own full-width band above the copy. */}
+        <div className="relative aspect-[16/9] w-full lg:hidden">
+          <HeroArt />
         </div>
 
         <HeroMotion>
-          <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:grid-cols-[1fr_minmax(0,440px)] lg:min-h-[calc(100svh-3.5rem)] lg:content-center lg:items-center lg:gap-20 lg:px-8 lg:py-14">
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-5 px-3 pb-14 pt-1 sm:px-6 sm:pt-3 lg:grid-cols-[1fr_minmax(0,440px)] lg:min-h-[calc(100svh-3.5rem)] lg:content-center lg:items-center lg:gap-20 lg:px-8 lg:py-14">
             {/* Right: registration */}
             <div id="register" data-anim="fade-up" className="order-3 w-full scroll-mt-24 lg:order-2">
               <RegistrationForm slug={mc.slug} closesAt={mc.registrationCloseAt} />
@@ -83,12 +64,30 @@ export function Hero({ masterclass: mc }: { masterclass: Masterclass }) {
   );
 }
 
-/* Right column ------------------------------------------------------ */
+/**
+ * Decorative background artwork. Served as-is (`unoptimized`): it is already
+ * a sized JPEG, and the dev image optimiser stalls on it.
+ */
+function HeroArt({ className = "" }: { className?: string }) {
+  return (
+    <Image
+      src={HERO_ART}
+      alt=""
+      aria-hidden
+      fill
+      priority
+      unoptimized
+      sizes="100vw"
+      className={`pointer-events-none select-none object-cover object-center ${className}`}
+    />
+  );
+}
+
+/* Details column --------------------------------------------------- */
 
 function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) {
   return (
     <div className={className}>
-      {/* Loud, high-contrast category badge — the first thing you see. */}
       <p
         data-anim="pill"
         className="inline-flex items-center gap-2.5 rounded-[6px] bg-brand px-5 py-2.5 shadow-[0_12px_32px_-8px_rgb(230_22_31/0.65)] ring-1 ring-inset ring-white/25 sm:px-6 sm:py-3"
@@ -105,14 +104,14 @@ function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) 
       <BigTitle mc={mc} />
 
       {/* CMS-driven description for the active masterclass. */}
-      <p data-anim="fade-up" className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-base lg:mx-0">
+      <p data-anim="fade-up" className="mx-auto mt-4 max-w-xl text-[clamp(12.5px,3.6vw,15px)] leading-relaxed text-white/85 sm:text-base lg:mx-0 lg:mt-6">
         {mc.shortDescription}
       </p>
 
       {/* Permanent copy: always shown, whatever the CMS masterclass is. */}
       <p
         data-anim="fade-up"
-        className="mx-auto mt-4 max-w-xl text-center text-[13.5px] font-semibold italic leading-relaxed text-brand sm:text-sm lg:mx-0 lg:border-l-2 lg:border-brand lg:pl-3 lg:text-left"
+        className="mx-auto mt-3 max-w-xl text-[clamp(11px,3.2vw,13.5px)] font-semibold italic leading-relaxed tracking-[-0.01em] text-brand sm:text-sm sm:tracking-normal lg:mx-0 lg:mt-4 lg:border-l-2 lg:border-brand lg:pl-3"
       >
         {PERMANENT_HERO_NOTE}
       </p>
@@ -120,14 +119,10 @@ function Intro({ mc, className = "" }: { mc: Masterclass; className?: string }) 
   );
 }
 
-/** Single-line title, rising out of a mask (HeroMotion). */
+/** CMS title on a single line, rising out of a mask (HeroMotion). */
 function BigTitle({ mc }: { mc: Masterclass }) {
-  // CMS gives the title; it always renders on one line.
   return (
-    <h1
-      id="masterclass-title"
-      className="mt-5 flex flex-col items-center lg:items-start"
-    >
+    <h1 id="masterclass-title" className="mt-4 lg:mt-5">
       <span className="block overflow-hidden py-[0.1em] -my-[0.1em]">
         <span
           data-anim="title-line"

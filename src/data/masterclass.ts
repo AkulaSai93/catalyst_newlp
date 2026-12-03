@@ -65,12 +65,8 @@ export type MasterclassDetails = {
 export type Masterclass = {
   slug: string;
   title: string;
-  /** How the title breaks across the two big hero lines. Falls back to `title` on one line. */
-  titleLines?: [string, string];
-  /** Optional emoji shown before the first title line. */
-  titleEmoji?: string;
   shortDescription: string;
-  /** 2–4 short takeaways shown as chips under the description. Optional. */
+  /** 2–4 short takeaways. Optional; not rendered on the page yet. */
   highlights?: string[];
   banner: { desktop: string; mobile?: string; alt: string };
   startAt: string;
@@ -88,7 +84,6 @@ const ASSETS = "https://engagement-session-for-catalyst.vercel.app/images";
 export const activeMasterclass: Masterclass = {
   slug: "how-whatsapp-was-built",
   title: "How WhatsApp Was Built",
-  titleLines: ["How WhatsApp", "Was Built"],
   shortDescription:
     "Over 2 billion people use WhatsApp, built by a famously small engineering team. Learn the architecture, trade-offs and scaling decisions behind it.",
   highlights: ["Real-time messaging architecture", "Scaling to billions of users", "Engineering trade-offs"],

@@ -39,7 +39,7 @@ export function RegistrationForm({
   closesAt,
 }: {
   slug: string;
-  /** ISO time registrations close; shown as a countdown tab on the button. */
+  /** ISO time registrations close; shown as a countdown under the button. */
   closesAt: string;
 }) {
   const [step, setStep] = useState<Step>("mobile");

@@ -6,26 +6,10 @@
   --color-brand-dark: #c4121a;
   --color-brand-soft: #fde8e9;
   --color-ink: #0a0a0b;
-  --color-ink-800: #141416;
   --color-ink-700: #1e1e22;
-  --color-ink-600: #2a2a30;
   --color-paper: #f3f4f6;
-  --color-lime: #d7ff5f;
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Endless horizontal scroll: the track holds the list twice and slides by half */
-  --animate-marquee: marquee 70s linear infinite;
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.8); }
-  }
 }
 
 /*
@@ -56,8 +40,7 @@ html.lenis body {
 @media (prefers-reduced-motion: no-preference) {
   .js [data-anim="title-line"],
   .js [data-anim="pill"],
-  .js [data-anim="fade-up"],
-  .js [data-anim="portrait"] {
+  .js [data-anim="fade-up"] {
     opacity: 0;
     animation: anim-fallback 0.01s 4s forwards;
   }
